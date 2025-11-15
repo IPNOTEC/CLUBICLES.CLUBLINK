@@ -1,0 +1,734 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>CLUBICLES • .CLUB PORTAL</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  <style>
+    /* ====== CLUBICLES.CLUB merged styling ====== */
+    @import url('https://fonts.cdnfonts.com/css/dotto');
+    
+    :root{
+      --bg:#050507;
+      --glass: rgba(255,255,255,0.04);
+      --accent-1:#8A2BE2;
+      --accent-2:#B873FF;
+      --accent-3:#6B00B3;
+      --accent-4:#fffc00;
+      --accent-5:#ee1d52;
+      --accent-6:#f77737;
+      --neon:#7affd2;
+      --text: #e9f6f2;
+      --muted:#9aa3a8;
+      --card: rgba(0,20,40,0.75);
+      --glass-strong: rgba(255,255,255,0.03);
+      --accent-grad: linear-gradient(90deg,#8A2BE2,#B873FF,#00f0ff);
+      font-family: "Dotto", "Orbitron", "Segoe UI", Roboto, Arial, sans-serif;
+      --max-width:1200px;
+    }
+
+    html,body{height:100%;margin:0;background:var(--bg);color:var(--text);-webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale;}
+    /* circuit background */
+    .bg-circuit{
+      position:fixed;inset:0;z-index:0;pointer-events:none;
+      background:
+        radial-gradient(1200px 200px at 10% 10%, rgba(138,43,226,0.06), transparent 10%),
+        radial-gradient(800px 180px at 90% 80%, rgba(255,0,0,0.05), transparent 10%),
+        repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 1px, transparent 1px 40px),
+        linear-gradient(180deg, rgba(0,0,0,0.25), transparent 40%);
+      mix-blend-mode:screen;
+      animation: drift 12s linear infinite;
+      filter: contrast(1.2) saturate(1.05);
+    }
+    @keyframes drift{0%{transform:translateY(0)}50%{transform:translateY(-18px)}100%{transform:translateY(0)}}
+
+    .lines{position:fixed;inset:0;background:transparent;z-index:0}
+    .line{position:absolute;border-radius:4px;box-shadow:0 0 22px 3px currentColor,0 0 40px 6px rgba(255,255,255,0.02) inset;opacity:0.85}
+    .l1{top:6%;left:2%;width:88%;height:2px;background:linear-gradient(90deg,var(--accent-1),var(--accent-6));color:var(--accent-1)}
+    .l2{top:20%;left:5%;width:70%;height:3px;background:linear-gradient(90deg,var(--accent-2),var(--accent-3));color:var(--accent-2)}
+    .l3{top:36%;left:12%;width:60%;height:2px;background:linear-gradient(90deg,var(--accent-4),var(--accent-5));color:var(--accent-4)}
+    .l4{top:52%;left:25%;width:50%;height:3px;background:linear-gradient(90deg,var(--accent-6),var(--accent-1));color:var(--accent-6)}
+    .l5{top:70%;left:10%;width:80%;height:2px;background:linear-gradient(90deg,var(--accent-5),var(--accent-3));color:var(--accent-5)}
+
+    /* page container */
+    .page {
+      position:relative;
+      z-index:2;
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:36px;
+    }
+
+    .frame {
+      width:100%;
+      max-width: var(--max-width);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      padding:26px;
+      border-radius:18px;
+      box-shadow: 0 15px 60px rgba(0,0,0,0.7);
+      border: 1px solid var(--glass-strong);
+      backdrop-filter: blur(10px) saturate(120%);
+      overflow: visible;
+    }
+
+    header.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+    .brand{font-weight:700;letter-spacing:1px;display:flex;gap:14px;align-items:center}
+    .brand .logo{font-family:monospace;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03);font-size:18px}
+
+    /* Become Nothing hero (large) */
+    .hero {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:18px;
+      margin-bottom:18px;
+    }
+    .become {font-size:56px;font-weight:900;letter-spacing:2px;color:var(--text);display:flex;align-items:center;gap:14px;line-height:0.95}
+    .become .nothing {opacity:0.95}
+    .become .blink-i{font-size:82px;font-weight:900;cursor:pointer;display:inline-block;padding:10px 14px;border-radius:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px dashed rgba(255,255,255,0.03);box-shadow:0 0 36px 3px rgba(122,255,210,0.06) inset;transition:transform .18s}
+    .blink-i .bar{display:inline-block;animation:blink 1s steps(1) infinite}
+    .blink-i:hover{transform:scale(1.05)}
+    @keyframes blink{0%{opacity:1}50%{opacity:0.08}100%{opacity:1}}
+
+    .mutedline{font-size:17px;color:var(--muted);margin-top:6px;max-width:700px}
+
+    .fkey{display:inline-flex;align-items:center;gap:10px;padding:8px 12px;border-radius:10px;background:rgba(0,0,0,0.35);border:1px solid rgba(255,255,255,0.04);box-shadow:0 6px 24px rgba(0,0,0,0.6)}
+    .fkey .kbd{font-family:monospace;padding:8px 12px;border-radius:6px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.04)}
+
+    /* main game area (hidden until clicked) */
+    .game-shell{display:none;margin-top:20px;gap:22px}
+    .game-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    @media (max-width:1100px){.game-grid{grid-template-columns:1fr}}
+    .panel{background: var(--card); border-radius:14px; padding:22px; border:1px solid rgba(138,43,226,0.06); box-shadow:0 8px 24px rgba(0,0,0,0.6)}
+    .panel-title{font-size:26px;font-weight:800;margin-bottom:12px;font-family: 'Dotto', sans-serif; color:var(--neon)}
+    label{display:block;margin-bottom:8px;color:var(--muted);font-size:15px}
+
+    input, select, textarea {width:100%;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--text);font-size:16px;outline:none}
+    input:focus, select:focus {box-shadow:0 0 12px rgba(138,43,226,0.06);border-color: rgba(138,43,226,0.2)}
+
+    .btn{padding:12px 16px;border-radius:10px;border:none;cursor:pointer;font-weight:800;font-size:15px}
+    .btn.primary{background:var(--accent-grad);color:#041018;box-shadow:0 8px 30px rgba(0,0,0,0.5)}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text)}
+
+    .controls{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-start;margin-top:12px}
+
+    .player-list{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:10px}
+    @media (max-width:1100px){.player-list{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:600px){.player-list{grid-template-columns:1fr}}
+    .player-card{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.03)}
+    .player-name{font-weight:800;font-size:18px;margin-bottom:6px}
+    .player-points{font-weight:900;color:var(--neon);font-size:18px}
+
+    .scene-container{margin-top:12px;background:rgba(0,0,0,0.35);padding:16px;border-radius:10px;border:1px solid rgba(255,255,255,0.02)}
+    .scene-title{font-size:22px;font-weight:800;margin-bottom:10px}
+    .scene-content{min-height:120px;padding:12px;border-radius:8px;background:rgba(0,0,0,0.25);font-size:16px}
+    .action-text{padding:10px;border-radius:8px;margin-bottom:8px;font-size:16px}
+    .blue-text{background:rgba(0,240,255,0.06);color:var(--accent-2);border-left:4px solid var(--accent-2)}
+    .pink-text{background:rgba(255,77,166,0.06);color:#ff4da6;border-left:4px solid #ff4da6}
+
+    .timer{font-size:48px;font-weight:900;text-align:center;margin:18px 0;color:#ff4da6;font-family:monospace}
+
+    .points-table{width:100%;border-collapse:collapse;margin-top:12px;background:transparent}
+    .points-table th{padding:12px;text-align:left;color:var(--muted);font-size:14px}
+    .points-table td{padding:12px;border-top:1px solid rgba(255,255,255,0.02);font-size:15px}
+
+    /* CLUBICLES specific styles */
+    .club-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    
+    .club-title {
+      font-family: 'Dotto', sans-serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--accent-1);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+    }
+    
+    .club-subtitle {
+      font-size: clamp(1rem, 2vw, 1.5rem);
+      color: var(--accent-2);
+      margin-bottom: 2rem;
+    }
+    
+    .stats-container {
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      margin: 2rem 0;
+      flex-wrap: wrap;
+    }
+    
+    .stat-box {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--accent-1);
+      padding: 1.5rem;
+      border-radius: 8px;
+      text-align: center;
+      min-width: 180px;
+    }
+    
+    .stat-number {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent-1);
+      margin-bottom: 0.5rem;
+      font-family: 'Dotto', sans-serif;
+    }
+    
+    .stat-label {
+      font-size: 1.2rem;
+      color: var(--white);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .quote-box {
+      max-width: 800px;
+      margin: 2rem auto;
+      padding: 1.5rem;
+      border-left: 4px solid var(--accent-1);
+      background: rgba(0, 0, 0, 0.3);
+      font-style: italic;
+      font-size: 1.4rem;
+      line-height: 1.6;
+    }
+    
+    .content-section {
+      margin: 2rem 0;
+      padding: 1.5rem;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 8px;
+      border: 1px solid var(--accent-1);
+    }
+    
+    .section-title {
+      font-family: 'Dotto', sans-serif;
+      font-size: 2rem;
+      color: var(--accent-1);
+      margin-bottom: 1rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--accent-1);
+    }
+    
+    .highlight {
+      background: rgba(138, 43, 226, 0.1);
+      padding: 1rem;
+      border-radius: 6px;
+      margin: 1rem 0;
+      border-left: 3px solid var(--accent-1);
+    }
+    
+    .scenario {
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px dashed var(--accent-1);
+    }
+
+    .scenario:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    
+    .scenario-title {
+      font-family: 'Dotto', sans-serif;
+      color: var(--accent-1);
+      font-size: 1.5rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .scenario-value {
+      font-weight: bold;
+      color: var(--accent-2);
+      margin-bottom: 0.5rem;
+    }
+    
+    .scenario-list {
+      list-style-type: none;
+      padding-left: 1rem;
+    }
+    
+    .scenario-list li {
+      margin-bottom: 0.5rem;
+      position: relative;
+      padding-left: 1.5rem;
+    }
+    
+    .scenario-list li:before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+    }
+    
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    
+    .team-card {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--accent-1);
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+    
+    .team-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+    }
+    
+    .team-icon {
+      font-size: 2rem;
+      color: var(--accent-1);
+      margin-bottom: 1rem;
+    }
+    
+    .team-role {
+      font-weight: 700;
+      color: var(--accent-1);
+      margin-bottom: 0.5rem;
+    }
+    
+    /* NEW BENEFITS GRID STYLES */
+    .benefits-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+    
+    .benefit-card {
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid var(--accent-1);
+      border-radius: 8px;
+      padding: 1.5rem;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .benefit-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(138, 43, 226, 0.2);
+    }
+    
+    .benefit-icon {
+      font-size: 2.5rem;
+      color: var(--accent-1);
+      margin-bottom: 1rem;
+      text-align: center;
+    }
+    
+    .benefit-title {
+      font-family: 'Dotto', sans-serif;
+      color: var(--accent-1);
+      font-size: 1.5rem;
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    
+    .benefit-list {
+      list-style-type: none;
+      padding-left: 0;
+    }
+    
+    .benefit-list li {
+      margin-bottom: 0.8rem;
+      position: relative;
+      padding-left: 1.8rem;
+    }
+    
+    .benefit-list li:before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--accent-1);
+      font-weight: bold;
+    }
+    
+    .highlight-card {
+      background: rgba(138, 43, 226, 0.1);
+      border: 2px solid var(--accent-1);
+      box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+    }
+    
+    .highlight-card .benefit-icon {
+      color: var(--accent-2);
+      text-shadow: 0 0 10px var(--accent-1);
+    }
+
+    /* modals */
+    .modal { display:none; position:fixed; inset:0; z-index:9999; align-items:center; justify-content:center; background:rgba(0,0,0,0.7); padding:20px;}
+    .modal .box{background:var(--card); padding:18px; border-radius:12px; width:100%; max-width:760px; border:1px solid rgba(255,255,255,0.03)}
+    .modal h3{font-size:22px;margin-bottom:10px}
+    .choice-row{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:8px 6px;border-radius:8px;background:rgba(255,255,255,0.01);margin-bottom:8px}
+    .choice-row label{font-weight:700}
+
+    /* helpful small */
+    .small-muted{font-size:13px;color:var(--muted);margin-top:8px}
+
+    /* ensure large, visible clickable */
+    button, select, input { -webkit-tap-highlight-color: rgba(0,0,0,0.0); }
+
+    @media (max-width:520px){
+      .become{font-size:34px}.become .blink-i{font-size:44px}.frame{padding:14px}
+      .panel-title{font-size:20px}.timer{font-size:36px}
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-circuit"></div>
+  <div class="lines">
+    <div class="line l1"></div>
+    <div class="line l2"></div>
+    <div class="line l3"></div>
+    <div class="line l4"></div>
+    <div class="line l5"></div>
+  </div>
+
+  <div class="page">
+    <div class="frame" role="main" aria-label="CLUBICLES.CLUB Frame">
+      <header class="topbar">
+        <div class="brand"><div class="logo">C</div><div style="color:var(--muted);font-size:13px">VIP — CLUBICLES.CLUB</div></div>
+        <div class="fkey" title="Reset / F11">
+          <div class="kbd">F11</div>
+          <div style="font-size:13px;color:var(--muted)">RESET</div>
+          <button id="globalReset" class="btn ghost" style="margin-left:8px">RESET</button>
+        </div>
+      </header>
+
+      <!-- Hero / Intro -->
+      <div class="hero" aria-hidden="false">
+        <div>
+          <div class="become">
+            <div class="nothing">EXPERIENCE THE REAL</div>
+            <div class="blink-i" id="blinkI"><span class="bar">.CLUB</span></div>
+          </div>
+          <div class="mutedline">COWORKING MOBILITY REDEFINED.</div>
+        </div>
+
+        <div style="width:340px">
+          <div class="panel" style="padding:14px">
+            <div style="font-weight:800;font-size:15px;color:var(--muted)">Quick Start</div>
+            <div style="margin-top:10px">
+              <div class="small-muted">1. Click the blinking <strong>.CLUB</strong> → reveals portal.</div>
+              <div class="small-muted">2. Explore membership benefits and ownership.</div>
+              <div class="small-muted">3. Join the global co-working network.</div>
+            </div>
+            <div style="margin-top:12px" class="actions">
+              <button class="btn primary" id="quickBegin">Click to Begin</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- GAME shell (hidden initially) -->
+      <div class="game-shell" id="gameShell" aria-hidden="true">
+        <div class="game-grid">
+          <!-- Left: CLUBICLES Info -->
+          <div class="panel" aria-label="CLUBICLES Information">
+            <div class="panel-title">CLUBICLES.CLUB</div>
+            
+            <div class="club-header">
+              <h2 class="club-title">CLUBICLES MEMBERSHIP</h2>
+              <div class="club-subtitle">₹1 Lakh Membership • 30% Discount • 7% Ownership Stake</div>
+              
+              <div class="stats-container">
+                <div class="stat-box">
+                  <div class="stat-number">1LK</div>
+                  <div class="stat-label">Fee</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-number">7%</div>
+                  <div class="stat-label">Ownership</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-number">30%</div>
+                  <div class="stat-label">Discount</div>
+                </div>
+                <div class="stat-box">
+                  <div class="stat-number">24/7</div>
+                  <div class="stat-label">Support</div>
+                </div>
+              </div>
+              
+              <div class="quote-box">
+                "WE'RE BUILDING THE WORLD'S FIRST TRULY COLLABORATIVE CO-WORKING NETWORK, WHERE YOUR MEMBERSHIP ISN'T JUST A FEE—IT'S AN OWNERSHIP STAKE."
+              </div>
+            </div>
+            
+            <div class="content-section">
+              <h3 class="section-title">Membership Tiers & Benefits</h3>
+              <p>CLUBICLES offers multiple ways to engage with our ecosystem. All paid members join the 7% ownership pool.</p>
+              
+              <div class="benefits-grid">
+                <div class="benefit-card highlight-card">
+                  <div class="benefit-icon"><i class="fas fa-user-tie"></i></div>
+                  <h3 class="benefit-title">Club Member</h3>
+                  <ul class="benefit-list">
+                    <li>₹1 Lakh one-time fee</li>
+                    <li>Joins 7% Ownership Pool</li>
+                    <li>30% discount on all bookings</li>
+                    <li>24/7 Member Support</li>
+                    <li>Fee withdrawable anytime*</li>
+                  </ul>
+                </div>
+                
+                <div class="benefit-card">
+                  <div class="benefit-icon"><i class="fas fa-building"></i></div>
+                  <h3 class="benefit-title">Space Owner</h3>
+                  <ul class="benefit-list">
+                    <li>List up to 3 co-working spaces</li>
+                    <li>Use platform for bookings & data</li>
+                    <li>Access to annual reports</li>
+                    <li>Members get 24hr space activation</li>
+                  </ul>
+                </div>
+                
+                <div class="benefit-card">
+                  <div class="benefit-icon"><i class="fas fa-motorcycle"></i></div>
+                  <h3 class="benefit-title">Scout Team</h3>
+                  <ul class="benefit-list">
+                    <li>Adventurous biker members</li>
+                    <li>Scout new potential locations</li>
+                    <li>Help expand the CLUBICLES network</li>
+                    <li>Earn rewards for successful launches</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Application & Details -->
+          <div class="panel" aria-label="Application & Details">
+            <div class="panel-title">JOIN CLUBICLES</div>
+
+            <div class="content-section">
+              <h3 class="section-title">HOW IT WORKS</h3>
+              <div class="scenario">
+                <h4 class="scenario-title">1. Join as a Member</h4>
+                <p>Invest ₹1 Lakh to become a member. You instantly get a 30% discount on all bookings and become part of the 7% ownership pool of CLUBICLES LLP LTD.</p>
+              </div>
+              <div class="scenario">
+                <h4 class="scenario-title">2. List as a Space Owner</h4>
+                <p>If you own a space, you can use our platform for bookings and data management. If you are also a paid member, your space gets 24-hour activation and 24/7 support.</p>
+              </div>
+              <div class="scenario">
+                <h4 class="scenario-title">3. Explore as a Scout</h4>
+                <p>Join our Scout Team to find and verify new locations for co-working spaces, helping us grow our global network from the ground up.</p>
+              </div>
+              <div class="scenario">
+                <h4 class="scenario-title">4. Membership Withdrawal</h4>
+                <ul class="scenario-list">
+                  <li>Your ₹1 Lakh membership fee can be withdrawn at any time.</li>
+                  <li>Upon withdrawal, you lose access to all membership features (discounts, ownership, etc.).</li>
+                  <li>If withdrawn within the first 12 months, a ₹10,000 processing fee applies.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="controls" style="margin-top:12px">
+              <button class="btn primary" id="joinBtn">Join CLUBICLES</button>
+              <button class="btn ghost" id="contactBtn">Contact Us</button>
+            </div>
+            
+            <div class="scene-container" style="margin-top:12px">
+              <div class="scene-title">OUR VISION</div>
+              <div class="scene-content">
+                <p>At CLUBICLES, we are building a collaborative platform bringing people from all walks of life to build an organized network of co-working spaces (CLUBICLES) available from any corner of the world.</p>
+                <p>Our members are not just users; they are co-owners. The Membership Club collectively holds a 7% stake in CLUBICLES LLP LTD, aligning our growth with your success.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Join Form -->
+      <div class="modal" id="joinModal" aria-hidden="true" role="dialog" aria-modal="true">
+        <div class="box">
+          <h3>Join CLUBICLES</h3>
+          <p class="small-muted">Become part of the global co-working network</p>
+          
+          <div style="margin-top:12px">
+            <label for="fullName">Full Name</label>
+            <input type="text" id="fullName" placeholder="Enter your full name">
+            
+            <label for="email" style="margin-top:8px">Email</label>
+            <input type="email" id="email" placeholder="Enter your email">
+            
+            <label for="phone" style="margin-top:8px">Phone</label>
+            <input type="tel" id="phone" placeholder="Enter your phone number">
+            
+            <label for="interest" style="margin-top:8px">Interest</label>
+            <select id="interest">
+              <option value="member">Club Member (₹1 Lakh)</option>
+              <option value="space-owner">Space Owner</option>
+              <option value="scout">Scout Team</option>
+            </select>
+            
+            <div class="highlight" style="margin-top:12px">
+              <div style="margin-bottom:10px">
+                <input type="checkbox" id="policy1" required>
+                <label for="policy1" style="display:inline;margin-left:5px">I accept the professional Co-working Environment policy</label>
+              </div>
+              
+              <div>
+                <input type="checkbox" id="policy2" required>
+                <label for="policy2" style="display:inline;margin-left:5px">I am ready to invest ₹1 Lakh for the membership</label>
+              </div>
+            </div>
+          </div>
+          
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+            <button class="btn ghost" id="joinCancel">Cancel</button>
+            <button class="btn primary" id="joinConfirm">Submit Application</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Modal: Contact -->
+      <div class="modal" id="contactModal" aria-hidden="true">
+        <div class="box">
+          <h3>Contact CLUBICLES</h3>
+          <div style="margin-top:12px">
+            <p>For inquiries about membership, space ownership, or the Scout Team:</p>
+            <div class="action-text blue-text">
+              <strong>Email:</strong> contact@clubicles.club
+            </div>
+            <div class="action-text pink-text">
+              <strong>Phone:</strong> +91 62923 06090
+            </div>
+            <div class="action-text blue-text">
+              <strong>Founder:</strong> Bharath Bholey
+            </div>
+          </div>
+          <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:12px">
+            <button class="btn primary" id="contactClose">Close</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    /***** Data & Initialization *****/
+    // Game state
+    let players = [];
+    let currentScene = null;
+    let timerInterval = null;
+    let timeRemaining = 180;
+
+    // DOM refs
+    const blinkI = document.getElementById('blinkI');
+    const quickBegin = document.getElementById('quickBegin');
+    const gameShell = document.getElementById('gameShell');
+    const globalReset = document.getElementById('globalReset');
+    
+    const joinBtn = document.getElementById('joinBtn');
+    const contactBtn = document.getElementById('contactBtn');
+    
+    const joinModal = document.getElementById('joinModal');
+    const joinCancel = document.getElementById('joinCancel');
+    const joinConfirm = document.getElementById('joinConfirm');
+    
+    const contactModal = document.getElementById('contactModal');
+    const contactClose = document.getElementById('contactClose');
+
+    // UI init
+    function showGameShell(){
+      gameShell.style.display = 'block';
+      gameShell.setAttribute('aria-hidden', 'false');
+      // subtle visuals
+      document.querySelector('.bg-circuit').style.filter = 'saturate(1.4) brightness(1.05)';
+    }
+
+    blinkI.addEventListener('click', ()=>{ showGameShell(); scrollIntoGame(); });
+    quickBegin.addEventListener('click', ()=>{ showGameShell(); scrollIntoGame(); });
+
+    function scrollIntoGame(){
+      setTimeout(()=>{ document.querySelector('.frame').scrollIntoView({behavior:'smooth', block:'start'}); }, 80);
+    }
+
+    // Join modal
+    joinBtn.addEventListener('click', ()=>{
+      joinModal.style.display = 'flex';
+      joinModal.setAttribute('aria-hidden','false');
+    });
+    
+    joinCancel.addEventListener('click', ()=>{
+      joinModal.style.display = 'none';
+      joinModal.setAttribute('aria-hidden','true');
+    });
+    
+    joinConfirm.addEventListener('click', ()=>{
+      const fullName = document.getElementById('fullName').value;
+      const email = document.getElementById('email').value;
+      const phone = document.getElementById('phone').value;
+      const interest = document.getElementById('interest').value;
+      
+      if(!fullName || !email || !phone) {
+        alert('Please fill in all required fields');
+        return;
+      }
+      
+      // In a real implementation, this would send data to a server
+      // For now, we'll just show a success message
+      alert(`Thank you ${fullName}! Your application has been submitted. We'll contact you at ${email} shortly.`);
+      
+      joinModal.style.display = 'none';
+      joinModal.setAttribute('aria-hidden','true');
+      
+      // Reset form
+      document.getElementById('fullName').value = '';
+      document.getElementById('email').value = '';
+      document.getElementById('phone').value = '';
+      document.getElementById('interest').value = 'member';
+      document.getElementById('policy1').checked = false;
+      document.getElementById('policy2').checked = false;
+    });
+
+    // Contact modal
+    contactBtn.addEventListener('click', ()=>{
+      contactModal.style.display = 'flex';
+      contactModal.setAttribute('aria-hidden','false');
+    });
+    
+    contactClose.addEventListener('click', ()=>{
+      contactModal.style.display = 'none';
+      contactModal.setAttribute('aria-hidden','true');
+    });
+
+    // Reset full game
+    globalReset.addEventListener('click', resetGame);
+    window.addEventListener('keydown', (e)=>{ if(e.key === 'F11'){ e.preventDefault && e.preventDefault(); resetGame(); } });
+
+    function resetGame(){
+      if(!confirm('Reset portal? All progress will be lost.')) return;
+      players = []; currentScene = null; clearInterval(timerInterval); timerInterval=null; timeRemaining=180;
+      gameShell.style.display = 'none';
+      gameShell.setAttribute('aria-hidden','true');
+    }
+
+    // utility functions
+    function escapeHtml(s){ return String(s).replace(/[&<>"']/g, c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c])); }
+
+    // Accessibility: Enter key flows
+    document.addEventListener('keydown', (e)=>{
+      if(e.key === 'Enter'){
+        if(gameShell.style.display === 'none'){ showGameShell(); }
+      }
+    });
+  </script>
+</body>
+</html>
