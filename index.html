@@ -714,7 +714,7 @@
     window.addEventListener('keydown', (e)=>{ if(e.key === 'F11'){ e.preventDefault && e.preventDefault(); resetGame(); } });
 
     function resetGame(){
-      if(!confirm('Reset portal? All progress will be lost.')) return;
+      if(!confirm('RESET - CONNECT COLLABORATE CREATE.')) return;
       players = []; currentScene = null; clearInterval(timerInterval); timerInterval=null; timeRemaining=180;
       gameShell.style.display = 'none';
       gameShell.setAttribute('aria-hidden','true');
